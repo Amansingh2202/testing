@@ -1,0 +1,6 @@
+{
+  "user.mapping": [
+    "khabar.core:content-reader=khabar-content-reader",
+    "khabar.core:content-writer=khabar-content-writer"
+  ]
+}

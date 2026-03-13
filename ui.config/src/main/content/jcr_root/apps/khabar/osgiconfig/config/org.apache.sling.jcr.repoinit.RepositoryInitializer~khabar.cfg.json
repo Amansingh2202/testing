@@ -1,0 +1,29 @@
+{
+    "scripts": [
+
+        "create path (cq:Page) /content/inshort",
+        "create path (cq:PageContent) /content/inshort/jcr:content",
+
+        "create path (cq:Page) /content/inshort/en",
+        "create path (cq:PageContent) /content/inshort/en/jcr:content",
+
+        "create path (cq:Page) /content/inshort/en/news",
+        "create path (cq:PageContent) /content/inshort/en/news/jcr:content",
+
+        "create path (sling:OrderedFolder) /content/inshort/en/news/archive",
+
+        "create path (sling:OrderedFolder) /content/inshort/authors",
+
+        "create path (sling:OrderedFolder) /content/dam/inshort",
+        "create path (nt:unstructured) /content/dam/inshort/jcr:content",
+        "set properties on /content/dam/inshort/jcr:content\n  set cq:conf{String} to /conf/inshort\n  set jcr:title{String} to \"Inshort Assets\"\nend",
+
+        "create service user inshort-content-reader",
+        "create service user inshort-content-writer",
+
+        "set ACL for inshort-content-reader\n allow jcr:read on /content/inshort\nend",
+
+        "set ACL for inshort-content-writer\n allow jcr:read on /content/inshort\n allow jcr:write on /content/inshort\nend"
+
+    ]
+}
