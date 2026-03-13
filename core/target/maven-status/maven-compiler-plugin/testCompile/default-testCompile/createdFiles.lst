@@ -1,0 +1,7 @@
+com\axeno\core\filters\LoggingFilterTest.class
+com\axeno\core\testcontext\AppAemContext$1.class
+com\axeno\core\listeners\SimpleResourceListenerTest.class
+com\axeno\core\testcontext\AppAemContext.class
+com\axeno\core\schedulers\SimpleScheduledTaskTest.class
+com\axeno\core\servlets\SimpleServletTest.class
+com\axeno\core\models\HelloWorldModelTest.class

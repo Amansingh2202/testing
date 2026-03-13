@@ -1,0 +1,15 @@
+com\axeno\core\listeners\SimpleResourceListener.class
+com\axeno\core\filters\LoggingFilter.class
+com\axeno\core\models\package-info.class
+com\axeno\core\listeners\package-info.class
+com\axeno\core\schedulers\SimpleScheduledTask$Config.class
+com\axeno\core\servlets\ArchiveArticleServlet.class
+com\axeno\core\schedulers\package-info.class
+com\axeno\core\models\HelloWorldModel.class
+com\axeno\core\filters\package-info.class
+com\axeno\core\servlets\ArticleFindServlet.class
+com\axeno\core\servlets\SimpleServlet.class
+com\axeno\core\servlets\TestServlet.class
+com\axeno\core\servlets\RestoreArticleServlet.class
+com\axeno\core\schedulers\SimpleScheduledTask.class
+com\axeno\core\servlets\package-info.class

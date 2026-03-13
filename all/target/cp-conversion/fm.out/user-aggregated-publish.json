@@ -1,0 +1,129 @@
+{
+  "id":"com.axeno:khabar.all:slingosgifeature:user-aggregated-publish:1.0.0-SNAPSHOT",
+  "bundles":[
+    {
+      "id":"com.axeno:khabar.core:1.0.0-SNAPSHOT",
+      "feature-origins":"com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT",
+      "Bundle-SymbolicName":"khabar.core",
+      "Bundle-Version":"1.0.0.SNAPSHOT",
+      "start-order":"20",
+      "content-package-origins":"com.axeno:khabar.all:1.0.0-SNAPSHOT"
+    }
+  ],
+  "configurations":  {
+    "com.adobe.cq.wcm.core.components.internal.servlets.TableOfContentsFilter~khabar":    {
+      ":configurator:content-package-origins":"com.axeno:khabar.all:1.0.0-SNAPSHOT|com.axeno:khabar.ui.config:1.0.0-SNAPSHOT",
+      "enabled":"true",
+      ":configurator:feature-origins-enabled":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ]
+    },
+    "org.apache.sling.commons.log.LogManager.factory.config~khabar":    {
+      ":configurator:content-package-origins":"com.axeno:khabar.all:1.0.0-SNAPSHOT|com.axeno:khabar.ui.config:1.0.0-SNAPSHOT",
+      "org.apache.sling.commons.log.names":[
+        "com.axeno"
+      ],
+      "org.apache.sling.commons.log.level":"INFO",
+      "org.apache.sling.commons.log.file":"logs/error.log",
+      "org.apache.sling.commons.log.additiv":"false",
+      ":configurator:feature-origins-org.apache.sling.commons.log.names":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins-org.apache.sling.commons.log.file":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins-org.apache.sling.commons.log.level":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins-org.apache.sling.commons.log.additiv":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ]
+    },
+    "org.apache.sling.serviceusermapping.impl.ServiceUserMapperImpl.amended~khabar":    {
+      ":configurator:content-package-origins":"com.axeno:khabar.all:1.0.0-SNAPSHOT|com.axeno:khabar.ui.config:1.0.0-SNAPSHOT",
+      "user.mapping":[
+        "khabar.core:content-reader=khabar-content-reader",
+        "khabar.core:content-writer=khabar-content-writer"
+      ],
+      ":configurator:feature-origins-user.mapping":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ],
+      ":configurator:feature-origins":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ]
+    }
+  },
+  "assembled-features:ARTIFACTS|TRANSIENT":[
+    "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+  ],
+  "content-packages:ARTIFACTS|true":[
+    {
+      "id":"com.axeno:khabar.ui.apps:zip:cp2fm-converted:1.0.0-SNAPSHOT",
+      "feature-origins":"com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+    },
+    {
+      "id":"com.axeno:khabar.ui.config:zip:cp2fm-converted:1.0.0-SNAPSHOT",
+      "feature-origins":"com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+    },
+    {
+      "id":"com.axeno:khabar.all:zip:cp2fm-converted:1.0.0-SNAPSHOT",
+      "feature-origins":"com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+    }
+  ],
+  "repoinit:TEXT|true":[
+    "# origin=com.axeno:khabar.all:1.0.0-SNAPSHOT|com.axeno:khabar.ui.config:1.0.0-SNAPSHOT source=org.apache.sling.jcr.repoinit.RepositoryInitializer~khabar\r",
+    "create path (cq:Page) /content/khabar\r",
+    "create path (cq:PageContent) /content/khabar/jcr:content\r",
+    "create path (cq:Page) /content/khabar/en\r",
+    "create path (cq:PageContent) /content/khabar/en/jcr:content\r",
+    "create path (cq:Page) /content/khabar/en/news\r",
+    "create path (cq:PageContent) /content/khabar/en/news/jcr:content\r",
+    "create path (sling:OrderedFolder) /content/khabar/en/news/archive\r",
+    "create path (sling:OrderedFolder) /content/khabar/authors\r",
+    "create path (sling:OrderedFolder) /content/dam/khabar\r",
+    "create path (nt:unstructured) /content/dam/khabar/jcr:content\r",
+    "set properties on /content/dam/khabar/jcr:content",
+    "  set cq:conf{String} to /conf/khabar",
+    "  set jcr:title{String} to \"khabar Assets\"",
+    "end\r",
+    "create service user khabar-content-reader\r",
+    "create service user khabar-content-writer\r",
+    "set ACL for khabar-content-reader",
+    " allow jcr:read on /content/khabar",
+    "end\r",
+    "set ACL for khabar-content-writer",
+    " allow jcr:read on /content/khabar",
+    " allow jcr:write on /content/khabar",
+    "end"
+  ],
+  "api-regions:JSON|false":[
+    {
+      "name":"global",
+      "exports":[
+        "com.axeno.core.filters",
+        "com.axeno.core.listeners",
+        "com.axeno.core.models",
+        "com.axeno.core.schedulers",
+        "com.axeno.core.servlets"
+      ],
+      "feature-origins":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ]
+    },
+    {
+      "name":"com.adobe.aem.deprecated",
+      "feature-origins":[
+        "com.axeno:khabar.all:slingosgifeature:1.0.0-SNAPSHOT"
+      ]
+    }
+  ],
+  "artifact-rules:JSON|false":{
+    "mode":"LENIENT"
+  }
+}
