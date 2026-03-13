@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/khabar" mode="merge"/>
+    <filter root="/content/khabar" mode="merge"/>
+    <filter root="/content/dam/khabar" mode="merge">
+        <exclude pattern="/content/dam/khabar(/.*)?"/>
+        <include pattern="/content/dam/khabar/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/khabar/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/khabar" mode="merge"/>
+</workspaceFilter>
